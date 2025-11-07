@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>오늘의 보석 운세 | Gemstone Fortune</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>오늘의 보석 운세</h1>
+    <p class="subtitle">당신의 운명을 빛내는 보석을 만나보세요</p>
+  </header>
+
+  <main>
+    <!-- 나만의 보석 찾기 섹션 -->
+    <section id="quiz-section" class="quiz-section">
+      <div class="section-header">
+        <h2>🔮 나만의 보석 찾기</h2>
+        <p class="section-description">15개의 질문에 답변하여 당신만의 보석을 찾아보세요</p>
+      </div>
+      
+      <!-- 질문 화면 -->
+      <div id="question-container" class="hidden">
+        <div class="question-progress">
+          <div class="progress-bar">
+            <div id="progress-fill"></div>
+          </div>
+          <p class="progress-text"><span id="current-question">1</span> / 15</p>
+        </div>
+        <div class="question-card">
+          <div class="question-label">질문</div>
+          <h2 id="question-text"></h2>
+          <div class="answer-label">답변을 선택해주세요</div>
+          <div class="answer-options" id="answer-options">
+            <!-- 답변 옵션들이 동적으로 생성됩니다 -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 보석 찾기 시작 안내 -->
+      <div id="quiz-start" class="quiz-start">
+        <div class="start-card">
+          <h3>나만의 보석을 찾아보세요</h3>
+          <p>15개의 간단한 질문에 답변하면<br>당신에게 어울리는 보석을 찾아드립니다.</p>
+          <button id="start-quiz-btn" class="start-btn">보석 찾기 시작하기</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 운세 결과 섹션 -->
+    <section id="fortune-section" class="fortune-section hidden">
+      <div class="section-header">
+        <h2>✨ 운세 결과</h2>
+        <p class="section-description">나만의 보석 찾기 결과를 바탕으로 운세를 확인하세요</p>
+      </div>
+
+      <nav>
+        <div class="button-group">
+          <button class="fortune-btn active" data-type="daily">오늘의 운세</button>
+          <button class="fortune-btn" data-type="weekly">다음 주 운세</button>
+          <button class="fortune-btn" data-type="monthly">월별 운세</button>
+        </div>
+        
+        <div class="life-cycle-group">
+          <h3>생애 주기별 운세</h3>
+          <div class="button-group">
+            <button class="fortune-btn" data-type="life_child">소년기</button>
+            <button class="fortune-btn" data-type="life_teen">청소년기</button>
+            <button class="fortune-btn" data-type="life_mid">중년기</button>
+            <button class="fortune-btn" data-type="life_senior">노년기</button>
+          </div>
+        </div>
+      </nav>
+
+      <!-- 결과 화면 -->
+      <div id="result-container" class="hidden">
+        <h2 id="fortune-type"></h2>
+        <div class="gem-card">
+          <img id="gem-image" src="" alt="보석 이미지">
+          <div class="gem-info">
+            <h3 id="gem-name"></h3>
+            <p id="gem-meaning"></p>
+          </div>
+        </div>
+        <div class="fortune-message">
+          <p id="fortune-text"></p>
+        </div>
+        <div class="share-section">
+          <button id="copy-result-btn" class="share-btn">결과 복사하기</button>
+          <button id="share-link-btn" class="share-btn">링크 공유하기</button>
+          <button id="copy-url-btn" class="share-btn">주소 복사하기</button>
+        </div>
+        <div id="copy-feedback" class="copy-feedback hidden">복사되었습니다!</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Gemstone Fortune. All rights reserved.</p>
+    <div class="deploy-info">
+      <p>배포 주소: <span id="deploy-url">로딩 중...</span></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
